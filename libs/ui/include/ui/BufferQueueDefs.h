@@ -25,7 +25,10 @@ namespace android {
 #ifdef NUM_BUFFER_SLOTS_OVERRIDE
         static constexpr int NUM_BUFFER_SLOTS = NUM_BUFFER_SLOTS_OVERRIDE;
 #else
-        static constexpr int NUM_BUFFER_SLOTS = 64;
+        // Oplus camera requests >64 buffer slots; stock 64 -> black viewfinder. Bumped to 96
+        // (giulia-port parity, realahnet 1f4f5574). NOT OOS-binary-verified like the P010 fix;
+        // pure capacity headroom, low risk. See infiniti ITERATION-LOG v2.0 row P2.
+        static constexpr int NUM_BUFFER_SLOTS = 96;
 #endif
 
         enum {
